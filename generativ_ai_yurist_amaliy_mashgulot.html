@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generativ AI — Yurist amaliyotida | Amaliy laboratoriya</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293653;--text:#edf3ff;--muted:#9eacc6;--cyan:#55d6d0;--blue:#7c9cff;--gold:#f5c76b;--green:#62d6a2;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#182b4b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}.hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#172945,#121a2d 65%);position:relative;overflow:hidden}.hero:after{content:"⚖";position:absolute;right:30px;top:10px;font-size:110px;color:#ffffff0b}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:10px 0}.hero p{color:var(--muted);max-width:720px;margin:0}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.chip{border:1px solid #3a4b6a;border-radius:99px;padding:6px 11px;color:#cbd8f0;font-size:12px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:20px;margin-top:20px}.side,.maincard{background:var(--panel);border:1px solid var(--line);border-radius:18px}.side{padding:18px;height:max-content;position:sticky;top:15px}.side h3{margin:0 0 12px;font-size:14px}.navbtn{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--muted);padding:12px;border-radius:11px;cursor:pointer;margin:3px 0;font:inherit}.navbtn.active,.navbtn:hover{background:var(--panel2);border-color:#3b5279;color:var(--text)}.navbtn b{display:block;color:inherit}.navbtn small{color:var(--muted)}.progress{height:7px;background:#26334c;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:.3s}.muted{color:var(--muted)}.scorebox{background:#0d1527;border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:17px}.scorebig{font-size:30px;font-weight:800;color:var(--cyan)}
+.maincard{padding:24px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tag{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--cyan);font-weight:800}.case-title{font-size:25px;margin:5px 0 12px}.scenario{background:#0e1729;border-left:3px solid var(--gold);padding:15px 17px;border-radius:9px;color:#dce6f8}.section{margin-top:22px}.section h3{font-size:16px;margin:0 0 9px}.prompt{white-space:pre-wrap;background:#0a1222;border:1px solid #2a3a59;border-radius:12px;padding:15px;color:#d5e1f7;font:13px/1.6 Consolas,monospace}
+button{cursor:pointer;font:inherit}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:700;background:var(--cyan);color:#071522}.btn.secondary{background:#243451;color:#eaf1ff;border:1px solid #3b4d6d}.btn.gold{background:var(--gold);color:#251b08}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+textarea{width:100%;min-height:112px;resize:vertical;background:#0b1425;border:1px solid #344665;border-radius:11px;color:var(--text);padding:13px;font:14px/1.55 inherit;outline:none}textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55d6d01a}.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.rubric{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.rubric label{display:flex;gap:9px;align-items:flex-start;background:#0e1729;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:13px}.rubric input{accent-color:var(--cyan);margin-top:3px}
+.feedback{display:none;margin-top:14px;padding:14px;border-radius:11px;background:#102b2a;border:1px solid #28635a;color:#c9f7e6}.feedback.show{display:block}.scoreline{font-size:25px;font-weight:800;color:var(--green)}
+.footeractions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:25px;padding-top:18px;border-top:1px solid var(--line)}
+#overview{display:block}.casepanel{display:none}.casepanel.active{display:block}.overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.overview-card{background:#0e1729;border:1px solid var(--line);border-radius:13px;padding:15px}.overview-card h3{margin:8px 0 4px;font-size:15px}.overview-card p{margin:0;color:var(--muted);font-size:13px}
+.notice{margin-top:18px;padding:13px 15px;border:1px solid #5b4a2a;background:#292213;border-radius:11px;color:#f4dfae;font-size:13px}
+.resultpanel{display:none;margin-top:18px;background:#0d1728;border:1px solid var(--line);padding:18px;border-radius:14px}.resultpanel.show{display:block}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.resultgrid div{background:#17243a;border-radius:10px;padding:12px}.resultgrid strong{font-size:22px;display:block;color:var(--cyan)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.overview-grid,.rubric,.resultgrid{grid-template-columns:1fr}.maincard{padding:17px}.hero{padding:23px}}
+@media print{body{background:white;color:#111}.side,.btn,.footeractions{display:none!important}.layout{display:block}.maincard,.hero{background:white;color:#111;border:1px solid #aaa}.muted,.hero p{color:#444}.casepanel{display:block!important}.prompt,textarea,.scenario{color:#111;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">Amaliy laboratoriya · Yuridik ta'lim</div>
+<h1>Generativ sun’iy intellekt —<br>yurist amaliyotida</h1>
+<p>Uchta huquqiy keysni bajaring, promptlardan foydalaning, AI javoblarini tahlil qiling va o‘z xulosangizni rasmiy manbalar bilan tekshiring.</p>
+<div class="chips"><span class="chip">⏱ 80 daqiqa</span><span class="chip">3 ta yuridik keys</span><span class="chip">100 ballik baholash</span><span class="chip">Individual yoki guruhda</span></div>
+</header>
+<div class="layout">
+<aside class="side">
+<h3>TOPSHIRIQLAR</h3>
+<button class="navbtn active" data-target="overview"><b>◈ Umumiy yo‘riqnoma</b><small>Boshlashdan oldin</small></button>
+<button class="navbtn" data-target="case1"><b>01 · Fuqarolik huquqi</b><small>Qarz va talabnoma</small></button>
+<button class="navbtn" data-target="case2"><b>02 · Mehnat huquqi</b><small>Mehnat shartnomasi</small></button>
+<button class="navbtn" data-target="case3"><b>03 · Shartnoma huquqi</b><small>Oldi-sotdi shartnomasi</small></button>
+<div class="scorebox"><div class="muted">Joriy natija</div><div class="scorebig" id="totalScore">0 / 100</div><div class="progress"><span id="progressBar"></span></div><div class="muted" id="progressText">0 ta keys baholangan</div></div>
+<div class="btnrow"><button class="btn secondary" style="width:100%" onclick="showResults()">Yakuniy natija</button><button class="btn secondary" style="width:100%" onclick="window.print()">Chop etish / PDF</button></div>
+</aside>
+<main class="maincard">
+<section id="overview" class="casepanel active">
+<div class="tag">Dars yo‘riqnomasi</div><h2 class="case-title">Ishni qanday bajarish kerak?</h2>
+<div class="scenario">Siz yurist yordamchisisiz. Har bir vaziyatda generativ AI'dan yordam olasiz, lekin yakuniy qaror va huquqiy xulosa uchun o‘zingiz javobgarsiz.</div>
+<div class="section"><h3>Amaliy ish tartibi</h3>
+<div class="overview-grid">
+<div class="overview-card"><span class="tag">01 · O‘qing</span><h3>Keys bilan tanishing</h3><p>Vaziyat, tomonlar va huquqiy muammoni aniqlang.</p></div>
+<div class="overview-card"><span class="tag">02 · Prompt</span><h3>AI'ga topshiriq bering</h3><p>Tayyor promptni nusxalang yoki o‘zingiz takomillashtiring.</p></div>
+<div class="overview-card"><span class="tag">03 · Tekshiring</span><h3>Natijani baholang</h3><p>AI javobini LexUZ va boshqa ishonchli manbalar bilan solishtiring.</p></div>
+</div></div>
+<div class="section"><h3>Kerakli vositalar</h3><p class="muted">ChatGPT, Gemini, Claude yoki Copilot'dan birini oching. Qonunchilikni tekshirish uchun <a href="https://lex.uz/" target="_blank" style="color:var(--cyan)">LexUZ</a> rasmiy bazasidan foydalaning.</p></div>
+<div class="notice">Maxfiylik: haqiqiy mijozlarning F.I.Sh., pasport raqami, manzili, telefon raqami yoki ish materiallarini ochiq AI xizmatlariga ruxsatsiz kiritmang. Ushbu keyslar o‘quv maqsadida tuzilgan.</div>
+<div class="footeractions"><span class="muted">Tayyor bo‘lsangiz, birinchi keysni boshlang.</span><button class="btn" onclick="go('case1')">1-keysni boshlash →</button></div>
+</section>
+
+<section id="case1" class="casepanel">
+<div class="topline"><span class="tag">01 / 03 · Fuqarolik huquqi</span><span class="chip">Tavsiya: 20 daqiqa</span></div>
+<h2 class="case-title">Qarz qaytarilmagan: talabnoma tayyorlash</h2>
+<div class="scenario"><b>Vaziyat.</b> Fuqaro A fuqaro B ga yozma tilxat asosida 15 000 000 so‘m qarz bergan. Tilxatda qarz 2026-yil 1-oktabrgacha qaytarilishi ko‘rsatilgan. Belgilangan muddat o‘tgan, biroq qarz qaytarilmagan. A fuqaro qarzni qonuniy tartibda undirish choralarini bilmoqchi.</div>
+<div class="section"><h3>AI uchun tayyor prompt</h3><div class="prompt" id="prompt1">Sen O‘zbekiston Respublikasi qonunchiligi bo‘yicha huquqiy tahlilchi sifatida yordam ber.
+
+Vaziyat: fuqaro A fuqaro B ga tilxat asosida 15 000 000 so‘m qarz bergan. Qaytarish muddati 2026-yil 1-oktabr bo‘lgan, ammo qarz qaytarilmagan.
+
+1. Vaziyatdagi asosiy huquqiy masalalarni aniqlang.
+2. Kreditor qanday dalillarni saqlashi kerakligini tushuntiring.
+3. Qarzdorga yuboriladigan rasmiy talabnoma loyihasini yozing.
+4. Sudga murojaat qilishdan oldingi ehtimoliy qadamlarni tushuntiring.
+5. Tegishli qonun normalari va rasmiy manbalarni ko‘rsating. Ishonchingiz komil bo‘lmagan modda raqamini to‘qib chiqarmang.
+6. Javobda taxmin, fakt va tekshirilishi kerak bo‘lgan ma’lumotlarni alohida belgilang.</div>
+<div class="btnrow"><button class="btn" onclick="copyPrompt('prompt1',this)">⧉ Promptni nusxalash</button><a class="btn secondary" href="https://chatgpt.com/" target="_blank">ChatGPT'ni ochish ↗</a></div></div>
+<div class="section"><h3>Talabaning javobi</h3><p class="muted">AI bergan javobning qisqa mazmunini, talabnoma loyihasini yoki o‘z tahlilingizni kiriting.</p><textarea id="answer1" placeholder="Huquqiy tahlil va talabnoma mazmunini shu yerga yozing..."></textarea></div>
+<div class="section"><h3>O‘z-o‘zini tekshirish</h3><div class="rubric">
+<label><input type="checkbox" class="r1" value="4"> Qarz munosabati va asosiy huquqiy muammoni to‘g‘ri aniqladim.</label>
+<label><input type="checkbox" class="r1" value="4"> Tilxat va to‘lovga oid dalillarni ko‘rsatdim.</label>
+<label><input type="checkbox" class="r1" value="4"> Talabnoma loyihasida talab, muddat va murojaat maqsadi bor.</label>
+<label><input type="checkbox" class="r1" value="4"> Sudgacha va sud orqali himoyalanish yo‘llarini farqladim.</label>
+<label><input type="checkbox" class="r1" value="4"> Huquqiy normalarni rasmiy manbadan tekshirdim.</label>
+</div><div class="hint">Har bir belgilangan mezon 4 ball. O‘qituvchi javob mazmunini alohida tekshirishi mumkin.</div></div>
+<div class="feedback" id="feedback1"></div>
+<div class="footeractions"><button class="btn secondary" onclick="go('overview')">← Yo‘riqnoma</button><button class="btn" onclick="grade(1)">Javobni baholash</button><button class="btn secondary" onclick="go('case2')">2-keys →</button></div>
+</section>
+
+<section id="case2" class="casepanel">
+<div class="topline"><span class="tag">02 / 03 · Mehnat huquqi</span><span class="chip">Tavsiya: 20 daqiqa</span></div>
+<h2 class="case-title">Mehnat shartnomasini tahlil qilish</h2>
+<div class="scenario"><b>Vaziyat.</b> “Ziyo Servis” MChJ xodim bilan mehnat shartnomasi tuzmoqchi. Loyihada ish vaqti “rahbariyat belgilagan vaqtda”, ish haqi “korxona imkoniyatidan kelib chiqib”, shartnomani bekor qilish esa “ish beruvchi istagan paytda” deb yozilgan. Xodim ushbu bandlarning qonuniyligi va o‘z huquqlarini bilmoqchi.</div>
+<div class="section"><h3>AI uchun tayyor prompt</h3><div class="prompt" id="prompt2">Sen O‘zbekiston Respublikasi mehnat qonunchiligi bo‘yicha huquqiy tahlilchi sifatida yordam ber.
+
+Vaziyat: mehnat shartnomasi loyihasida ish vaqti “rahbariyat belgilagan vaqtda”, ish haqi “korxona imkoniyatidan kelib chiqib”, shartnomani bekor qilish esa “ish beruvchi istagan paytda” deb yozilgan.
+
+1. Har bir banddagi noaniqlik va xodim uchun xavfni aniqlang.
+2. Mehnat shartnomasida aniq ko‘rsatilishi zarur bo‘lgan shartlarni tushuntiring.
+3. Ish beruvchi va xodim huquq hamda majburiyatlarini ajrating.
+4. Muammoli bandlar uchun aniqroq, muvozanatli tahrir taklif qiling.
+5. O‘zbekiston Mehnat kodeksining tegishli normalarini LexUZ orqali tekshirish uchun modda va manbalarni ko‘rsating. Noto‘g‘ri modda raqamini keltirmang.</div>
+<div class="btnrow"><button class="btn" onclick="copyPrompt('prompt2',this)">⧉ Promptni nusxalash</button><a class="btn secondary" href="https://gemini.google.com/" target="_blank">Gemini'ni ochish ↗</a></div></div>
+<div class="section"><h3>Talabaning javobi</h3><textarea id="answer2" placeholder="Bandlar tahlili va taklif etilgan yangi tahrirlarni kiriting..."></textarea></div>
+<div class="section"><h3>O‘z-o‘zini tekshirish</h3><div class="rubric">
+<label><input type="checkbox" class="r2" value="4"> Uchala muammoli banddagi noaniqlikni aniqladim.</label>
+<label><input type="checkbox" class="r2" value="4"> Ish vaqti va ish haqi shartlarini tahlil qildim.</label>
+<label><input type="checkbox" class="r2" value="4"> Bekor qilish shartidagi xodim huquqlarini hisobga oldim.</label>
+<label><input type="checkbox" class="r2" value="4"> Har bir muammoli bandga yangi tahrir taklif qildim.</label>
+<label><input type="checkbox" class="r2" value="4"> Mehnat qonunchiligini rasmiy manbadan tekshirdim.</label>
+</div></div>
+<div class="feedback" id="feedback2"></div>
+<div class="footeractions"><button class="btn secondary" onclick="go('case1')">← 1-keys</button><button class="btn" onclick="grade(2)">Javobni baholash</button><button class="btn secondary" onclick="go('case3')">3-keys →</button></div>
+</section>
+
+<section id="case3" class="casepanel">
+<div class="topline"><span class="tag">03 / 03 · Shartnoma huquqi</span><span class="chip">Tavsiya: 20 daqiqa</span></div>
+<h2 class="case-title">Oldi-sotdi shartnomasidagi xavflar</h2>
+<div class="scenario"><b>Vaziyat.</b> “Baraka Trade” MChJ xaridorga 40 000 000 so‘mlik uskuna sotmoqda. Shartnoma loyihasida yetkazib berish sanasi ko‘rsatilmagan, uskuna sifati “talabga mos” deb umumiy yozilgan, kechikish uchun javobgarlik belgilanmagan. To‘lovning 100 foizi oldindan amalga oshirilishi talab qilinmoqda.</div>
+<div class="section"><h3>AI uchun tayyor prompt</h3><div class="prompt" id="prompt3">Sen tijorat shartnomalari bo‘yicha yurist yordamchisisan.
+
+Vaziyat: “Baraka Trade” MChJ 40 000 000 so‘mlik uskuna sotmoqda. Shartnomada yetkazib berish sanasi yo‘q, sifat “talabga mos” deb yozilgan, kechikish uchun javobgarlik belgilanmagan va 100 foiz oldindan to‘lov talab qilingan.
+
+1. Xaridor va sotuvchi uchun huquqiy hamda moliyaviy xavflarni alohida ko‘rsating.
+2. Yetkazib berish, sifat, kafolat, qabul qilish va to‘lov bandlarida nimalar aniqlashtirilishi kerak?
+3. Shartnomaga kiritish uchun namunaviy bandlar taklif qiling.
+4. Nizolarni hal etish va javobgarlik masalalarini tahlil qiling.
+5. Tegishli qonunchilikni LexUZ orqali tekshirish uchun rasmiy manbalarni ko‘rsating.
+6. Tomonlar manfaatlari muvozanatini saqlang, aniq bo‘lmagan holatlarni taxmin sifatida belgilang.</div>
+<div class="btnrow"><button class="btn" onclick="copyPrompt('prompt3',this)">⧉ Promptni nusxalash</button><a class="btn secondary" href="https://claude.ai/" target="_blank">Claude'ni ochish ↗</a></div></div>
+<div class="section"><h3>Talabaning javobi</h3><textarea id="answer3" placeholder="Xavflar jadvali va taklif etilgan shartnoma bandlarini kiriting..."></textarea></div>
+<div class="section"><h3>O‘z-o‘zini tekshirish</h3><div class="rubric">
+<label><input type="checkbox" class="r3" value="4"> Xaridor va sotuvchi xavflarini alohida ko‘rsatdim.</label>
+<label><input type="checkbox" class="r3" value="4"> Yetkazib berish muddati va sifat mezonlarini aniqlashtirdim.</label>
+<label><input type="checkbox" class="r3" value="4"> Kafolat, qabul qilish va to‘lov shartlarini ko‘rib chiqdim.</label>
+<label><input type="checkbox" class="r3" value="4"> Javobgarlik va nizolarni hal qilish bandlarini taklif qildim.</label>
+<label><input type="checkbox" class="r3" value="4"> Huquqiy asoslarni rasmiy manbadan tekshirdim.</label>
+</div></div>
+<div class="feedback" id="feedback3"></div>
+<div class="footeractions"><button class="btn secondary" onclick="go('case2')">← 2-keys</button><button class="btn" onclick="grade(3)">Javobni baholash</button><button class="btn gold" onclick="showResults()">Yakuniy natija</button></div>
+</section>
+
+<div class="resultpanel" id="results">
+<h2 style="margin-top:0">Yakuniy baholash</h2><div class="resultgrid"><div><span class="muted">1-keys</span><strong id="s1">0/20</strong></div><div><span class="muted">2-keys</span><strong id="s2">0/20</strong></div><div><span class="muted">3-keys</span><strong id="s3">0/20</strong></div></div>
+<p id="finalText" class="muted">Barcha keyslarni baholang. Har bir keys bo‘yicha 20 ballgacha olish mumkin.</p>
+<div class="btnrow"><button class="btn secondary" onclick="window.print()">Natijani chop etish / PDF</button><button class="btn secondary" onclick="downloadReport()">Natijani .txt shaklida saqlash</button></div>
+</div>
+</main>
+</div>
+</div>
+<script>
+const scores={1:null,2:null,3:null};
+function go(id){document.querySelectorAll('.casepanel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.target===id));document.getElementById('results').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.target)));
+function copyPrompt(id,btn){const t=document.getElementById(id).innerText;navigator.clipboard.writeText(t).then(()=>{let old=btn.innerText;btn.innerText='✓ Nusxalandi';setTimeout(()=>btn.innerText=old,1400)}).catch(()=>alert('Nusxalash imkoni bo‘lmadi. Prompt matnini belgilang va nusxalang.'))}
+function grade(n){const checks=[...document.querySelectorAll('.r'+n)];const score=checks.filter(c=>c.checked).reduce((a,c)=>a+Number(c.value),0);scores[n]=score;const box=document.getElementById('feedback'+n);box.classList.add('show');box.innerHTML='<div class="scoreline">'+score+' / 20 ball</div><div>'+(score===20?'A’lo! Barcha mezonlar belgilangan.':score>=12?'Yaxshi. Belgilanmagan mezonlarni qayta ko‘rib chiqing.':'Javobni mezonlar asosida to‘ldiring va huquqiy manbalarni tekshiring.')+'</div><div class="hint">Bu avtomatik o‘z-o‘zini baholash. Yakuniy akademik baho o‘qituvchi tomonidan javob mazmuni va manbalar tekshirilgach qo‘yiladi.</div>';update()}
+function update(){let done=Object.values(scores).filter(x=>x!==null).length;let total=Object.values(scores).reduce((a,x)=>a+(x||0),0);document.getElementById('totalScore').innerText=total+' / 60';document.getElementById('progressBar').style.width=(done/3*100)+'%';document.getElementById('progressText').innerText=done+' ta keys baholangan';for(let n=1;n<=3;n++)document.getElementById('s'+n).innerText=(scores[n]===null?'—':scores[n])+'/20';}
+function showResults(){document.getElementById('results').classList.add('show');let done=Object.values(scores).filter(x=>x!==null).length;let total=Object.values(scores).reduce((a,x)=>a+(x||0),0);document.getElementById('finalText').innerText=done<3?'Hozircha '+done+' ta keys baholangan. Barcha 3 keys bo‘yicha baholashni yakunlang.': 'Jami natija: '+total+' / 60. '+(total>=54?'A’lo natija!':total>=42?'Yaxshi natija.':'Mavzularni qayta ko‘rib chiqish tavsiya etiladi.')+' Eslatma: bu mezonlar bo‘yicha o‘z-o‘zini baholash natijasidir.';document.getElementById('results').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function downloadReport(){let lines=['GENERATIV AI — YURIST AMALIYOTIDA','Talaba: ____________________','Sana: ____________________',''];for(let n=1;n<=3;n++){lines.push(n+'-keys: '+(scores[n]===null?'Baholanmagan':scores[n]+'/20'));lines.push('Javob: '+(document.getElementById('answer'+n).value||'Kiritilmagan'));lines.push('');}let total=Object.values(scores).reduce((a,x)=>a+(x||0),0);lines.push('Jami: '+total+'/60');let blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yurist_AI_amaliy_natija.txt';a.click();URL.revokeObjectURL(a.href);}
+</script>
+</body></html>
